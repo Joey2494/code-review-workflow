@@ -1,0 +1,25 @@
+{
+  "live": true,
+  "functional": true,
+  "meaning": "选择functional后会实际执行受限函数并核对固定断言；结果仅覆盖所列输入，不能推算任意需求正确率",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "case": "seeded_mutable_default",
+      "repeat": 1,
+      "kind": "seeded_repair",
+      "model": "deepseek-v4.1-flash-1214",
+      "ok": true,
+      "status": "passed",
+      "iterations": 1,
+      "functional_status": "passed",
+      "assertions": 3,
+      "report": "reports/evaluation/bca92ddee18941af8e3d96b8de1881f1",
+      "error": "",
+      "run_id": "bca92ddee18941af8e3d96b8de1881f1",
+      "evidence_included": true
+    }
+  ],
+  "evidence_manifest": "representative-runs.json"
+}

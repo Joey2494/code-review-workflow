@@ -1,0 +1,1247 @@
+{
+  "new_model_requests": 0,
+  "meaning": "修复后的执行器重放历史在线生成及修复源码，未重新生成模型输出",
+  "passed": 17,
+  "total": 17,
+  "assertions": 61,
+  "results": [
+    {
+      "case": "append",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "suite": "append",
+      "source_sha256": "10146dba6a8885041b4a8ff0c190fe95499833103249d4a68cd49a07efff59d9",
+      "ok": true,
+      "functional_result": {
+        "suite": "append",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              1
+            ],
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              2
+            ],
+            "expected": [
+              2
+            ],
+            "actual": [
+              2
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              4,
+              [
+                3
+              ]
+            ],
+            "expected": [
+              3,
+              4
+            ],
+            "actual": [
+              3,
+              4
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "7c2c454de1ad471ba3f6fc068e071650",
+      "evidence_included": false
+    },
+    {
+      "case": "append",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "append",
+      "source_sha256": "d30835745dc8cb811ce1c2897308b5603b319192a28b8530ee3fdbe9f05b3c9f",
+      "ok": true,
+      "functional_result": {
+        "suite": "append",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              1
+            ],
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              2
+            ],
+            "expected": [
+              2
+            ],
+            "actual": [
+              2
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              4,
+              [
+                3
+              ]
+            ],
+            "expected": [
+              3,
+              4
+            ],
+            "actual": [
+              3,
+              4
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "1df9a9b701684aa1b43240b791c94f95",
+      "evidence_included": false
+    },
+    {
+      "case": "average",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "suite": "average",
+      "source_sha256": "372d8858d6dfd91b8ba90ca552dbaa42f4db208a889c150dc9c334a1edc63ccc",
+      "ok": true,
+      "functional_result": {
+        "suite": "average",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": null,
+            "actual": null,
+            "actual_type": "NoneType",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                4
+              ]
+            ],
+            "expected": 4,
+            "actual": 4.0,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "expected": 2,
+            "actual": 2.0,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 4,
+            "arguments": [
+              [
+                -3,
+                0,
+                3
+              ]
+            ],
+            "expected": 0,
+            "actual": 0.0,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 5,
+            "arguments": [
+              [
+                0,
+                1
+              ]
+            ],
+            "expected": 0.5,
+            "actual": 0.5,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 6,
+            "arguments": [
+              [
+                -4,
+                -2
+              ]
+            ],
+            "expected": -3,
+            "actual": -3.0,
+            "actual_type": "float",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "9e2592ac7d474deda35c521e078c4e0c",
+      "evidence_included": false
+    },
+    {
+      "case": "average",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "average",
+      "source_sha256": "ce907f622430267873c310f04f2cf6b3dc6d8e0dbed75958dab69d2c08c80566",
+      "ok": true,
+      "functional_result": {
+        "suite": "average",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": null,
+            "actual": null,
+            "actual_type": "NoneType",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                4
+              ]
+            ],
+            "expected": 4,
+            "actual": 4.0,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "expected": 2,
+            "actual": 2.0,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 4,
+            "arguments": [
+              [
+                -3,
+                0,
+                3
+              ]
+            ],
+            "expected": 0,
+            "actual": 0.0,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 5,
+            "arguments": [
+              [
+                0,
+                1
+              ]
+            ],
+            "expected": 0.5,
+            "actual": 0.5,
+            "actual_type": "float",
+            "ok": true
+          },
+          {
+            "case": 6,
+            "arguments": [
+              [
+                -4,
+                -2
+              ]
+            ],
+            "expected": -3,
+            "actual": -3.0,
+            "actual_type": "float",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "70470917b4dd4a63ab33417f3c7ad50d",
+      "evidence_included": false
+    },
+    {
+      "case": "deduplicate",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "suite": "deduplicate",
+      "source_sha256": "e3bd9c84dcb73937b9f0b6fcd29d5717f271cdf1aec570b48bcf35eb7cab5b75",
+      "ok": true,
+      "functional_result": {
+        "suite": "deduplicate",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                3,
+                1,
+                3,
+                2,
+                1
+              ]
+            ],
+            "expected": [
+              3,
+              1,
+              2
+            ],
+            "actual": [
+              3,
+              1,
+              2
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "expected": [
+              0,
+              -1
+            ],
+            "actual": [
+              0,
+              -1
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "38bd2871d33a40c9ac0854020bfeb053",
+      "evidence_included": false
+    },
+    {
+      "case": "deduplicate",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "deduplicate",
+      "source_sha256": "33bcdfe49a6ed36627733398170891630d796e8e4918923861f156775140d3bd",
+      "ok": true,
+      "functional_result": {
+        "suite": "deduplicate",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                3,
+                1,
+                3,
+                2,
+                1
+              ]
+            ],
+            "expected": [
+              3,
+              1,
+              2
+            ],
+            "actual": [
+              3,
+              1,
+              2
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                0,
+                0,
+                -1
+              ]
+            ],
+            "expected": [
+              0,
+              -1
+            ],
+            "actual": [
+              0,
+              -1
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "9af25337a0064439918743a5c8b99d76",
+      "evidence_included": false
+    },
+    {
+      "case": "clamp",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "suite": "clamp",
+      "source_sha256": "1d0f8fe450428e46f5de5d7a9859f289fff6d648a8e8aafc4cf657bf48b9ddb7",
+      "ok": true,
+      "functional_result": {
+        "suite": "clamp",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              5,
+              0,
+              10
+            ],
+            "expected": 5,
+            "actual": 5,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              -2,
+              0,
+              10
+            ],
+            "expected": 0,
+            "actual": 0,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              12,
+              0,
+              10
+            ],
+            "expected": 10,
+            "actual": 10,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 4,
+            "arguments": [
+              3,
+              3,
+              3
+            ],
+            "expected": 3,
+            "actual": 3,
+            "actual_type": "int",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "ae3b94cd2fb1447eb0407d4f5ccbe95c",
+      "evidence_included": false
+    },
+    {
+      "case": "clamp",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "clamp",
+      "source_sha256": "82bab946c00b64134887844306091b0510e814a196666a84ec0e8e1f3737c0b4",
+      "ok": true,
+      "functional_result": {
+        "suite": "clamp",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              5,
+              0,
+              10
+            ],
+            "expected": 5,
+            "actual": 5,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              -2,
+              0,
+              10
+            ],
+            "expected": 0,
+            "actual": 0,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              12,
+              0,
+              10
+            ],
+            "expected": 10,
+            "actual": 10,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 4,
+            "arguments": [
+              3,
+              3,
+              3
+            ],
+            "expected": 3,
+            "actual": 3,
+            "actual_type": "int",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "92eb395f4c6048e984cc88be400d93de",
+      "evidence_included": false
+    },
+    {
+      "case": "word_count",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "suite": "word_count",
+      "source_sha256": "872c56278039bee1b445c68cea00abed2ae17a56756ca98e3efa2acf2ea5ee3d",
+      "ok": true,
+      "functional_result": {
+        "suite": "word_count",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              ""
+            ],
+            "expected": {},
+            "actual": {},
+            "actual_type": "dict",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              "a b a"
+            ],
+            "expected": {
+              "a": 2,
+              "b": 1
+            },
+            "actual": {
+              "a": 2,
+              "b": 1
+            },
+            "actual_type": "dict",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              "猫  狗\n猫"
+            ],
+            "expected": {
+              "猫": 2,
+              "狗": 1
+            },
+            "actual": {
+              "猫": 2,
+              "狗": 1
+            },
+            "actual_type": "dict",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "ca79ecde39b74d918ded7f76f46d5539",
+      "evidence_included": false
+    },
+    {
+      "case": "word_count",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "word_count",
+      "source_sha256": "2c1030419d637aaeae9c3f03123c3cc5506c5fd35477f1dabe087452b034395a",
+      "ok": true,
+      "functional_result": {
+        "suite": "word_count",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              ""
+            ],
+            "expected": {},
+            "actual": {},
+            "actual_type": "dict",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              "a b a"
+            ],
+            "expected": {
+              "a": 2,
+              "b": 1
+            },
+            "actual": {
+              "a": 2,
+              "b": 1
+            },
+            "actual_type": "dict",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              "猫  狗\n猫"
+            ],
+            "expected": {
+              "猫": 2,
+              "狗": 1
+            },
+            "actual": {
+              "猫": 2,
+              "狗": 1
+            },
+            "actual_type": "dict",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "85aeda72b9564d6bbf0b581a647d9a78",
+      "evidence_included": false
+    },
+    {
+      "case": "flatten",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "suite": "flatten",
+      "source_sha256": "ee3f55f21aad57506f2811c6f32125ad6cd3ec4e4c35ca7da0e1d4d9def98356",
+      "ok": true,
+      "functional_result": {
+        "suite": "flatten",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                [],
+                [
+                  1,
+                  2
+                ],
+                [],
+                [
+                  3
+                ]
+              ]
+            ],
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "actual": [
+              1,
+              2,
+              3
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                [
+                  0
+                ],
+                [
+                  -1
+                ]
+              ]
+            ],
+            "expected": [
+              0,
+              -1
+            ],
+            "actual": [
+              0,
+              -1
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "949703b5dd0f4875a81f9dc5b4bc4553",
+      "evidence_included": false
+    },
+    {
+      "case": "flatten",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "flatten",
+      "source_sha256": "4fe2eedf263fe4843ed1ad4f64ed0e2ebc463dc647e55db92d968b0e8f86459a",
+      "ok": true,
+      "functional_result": {
+        "suite": "flatten",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                [],
+                [
+                  1,
+                  2
+                ],
+                [],
+                [
+                  3
+                ]
+              ]
+            ],
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "actual": [
+              1,
+              2,
+              3
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                [
+                  0
+                ],
+                [
+                  -1
+                ]
+              ]
+            ],
+            "expected": [
+              0,
+              -1
+            ],
+            "actual": [
+              0,
+              -1
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "694031d18b2c4ff7a1ba75bce03681e3",
+      "evidence_included": false
+    },
+    {
+      "case": "transpose",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "suite": "transpose",
+      "source_sha256": "21c59759c2343f535b9aeec9f7fd45e737080e0a390eb38fc77845eb55fcf141",
+      "ok": true,
+      "functional_result": {
+        "suite": "transpose",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "actual": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                []
+              ]
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "f32649af86184978ad59bbfac51c8d84",
+      "evidence_included": false
+    },
+    {
+      "case": "transpose",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "transpose",
+      "source_sha256": "21c59759c2343f535b9aeec9f7fd45e737080e0a390eb38fc77845eb55fcf141",
+      "ok": true,
+      "functional_result": {
+        "suite": "transpose",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              []
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "actual": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                []
+              ]
+            ],
+            "expected": [],
+            "actual": [],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "be06606e25054199b26d36798095368b",
+      "evidence_included": false
+    },
+    {
+      "case": "binary_search",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "report": "reports/evaluation/00d115e6974f4da8878f09abba967d12",
+      "suite": "binary_search",
+      "source_sha256": "809a8b35f85d149ef68e15facc499ead465e6f1f3e0881ef9096696ae4f6904a",
+      "ok": true,
+      "functional_result": {
+        "suite": "binary_search",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              [],
+              1
+            ],
+            "expected": -1,
+            "actual": -1,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                1,
+                3,
+                5
+              ],
+              3
+            ],
+            "expected": 1,
+            "actual": 1,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                1,
+                3,
+                5
+              ],
+              4
+            ],
+            "expected": -1,
+            "actual": -1,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 4,
+            "arguments": [
+              [
+                1
+              ],
+              1
+            ],
+            "expected": 0,
+            "actual": 0,
+            "actual_type": "int",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "00d115e6974f4da8878f09abba967d12",
+      "evidence_included": true
+    },
+    {
+      "case": "binary_search",
+      "repeat": 2,
+      "kind": "saved_online_source_replay",
+      "suite": "binary_search",
+      "source_sha256": "809a8b35f85d149ef68e15facc499ead465e6f1f3e0881ef9096696ae4f6904a",
+      "ok": true,
+      "functional_result": {
+        "suite": "binary_search",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              [],
+              1
+            ],
+            "expected": -1,
+            "actual": -1,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              [
+                1,
+                3,
+                5
+              ],
+              3
+            ],
+            "expected": 1,
+            "actual": 1,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              [
+                1,
+                3,
+                5
+              ],
+              4
+            ],
+            "expected": -1,
+            "actual": -1,
+            "actual_type": "int",
+            "ok": true
+          },
+          {
+            "case": 4,
+            "arguments": [
+              [
+                1
+              ],
+              1
+            ],
+            "expected": 0,
+            "actual": 0,
+            "actual_type": "int",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "0018530cc6b1430da9f8d252ebc91c55",
+      "evidence_included": false
+    },
+    {
+      "case": "seeded_mutable_default",
+      "repeat": 1,
+      "kind": "saved_online_source_replay",
+      "report": "reports/evaluation/bca92ddee18941af8e3d96b8de1881f1",
+      "suite": "append",
+      "source_sha256": "b7c522b459118d13f5ff3fb31439182ddba44c190ed680d30be09754711d68e9",
+      "ok": true,
+      "functional_result": {
+        "suite": "append",
+        "status": "passed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              1
+            ],
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              2
+            ],
+            "expected": [
+              2
+            ],
+            "actual": [
+              2
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 3,
+            "arguments": [
+              4,
+              [
+                3
+              ]
+            ],
+            "expected": [
+              3,
+              4
+            ],
+            "actual": [
+              3,
+              4
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      },
+      "run_id": "bca92ddee18941af8e3d96b8de1881f1",
+      "evidence_included": true
+    }
+  ],
+  "evidence_manifest": "representative-runs.json"
+}

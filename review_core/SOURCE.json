@@ -1,0 +1,14 @@
+{
+  "source": "D:/code-review-agent",
+  "adaptation": "包内相对导入；可选requirement传入草稿及复核；需求与分类提示；可选require_ast在模型请求前执行并回传必要工具结果；Markdown标注工作流检查。详见根目录README.md的review_core目录说明。",
+  "sha256": {
+    "agent.py": "98108073b39bb3ce254857398d110e39e1c361eb4787f9976e334f1773a79391",
+    "config.py": "4a684e549861b9b92c2b4d7869c89de42c409088c5279624b660527f5ad1f4eb",
+    "llm.py": "a71837c2893c936b4237768c7ba5d40576fffbd3b5bf7f99a7ea39c751f2f9b9",
+    "prompts.py": "8506fe31052a480be9597d769ffe172b1cb950d678abfd75156cab11847a2772",
+    "reporting.py": "fdc8b76cdf766a305c3c283145912575086543e385f6b91d7fd5d4c33b4b2b7e",
+    "semantics.py": "422d7a6f0614848d5ca6d645e32aff980f560e33b53a59314515b5ec76bf9a0a",
+    "source_text.py": "65faf7875f554b98eb5c056108a2f0b8e7ec96cbfc71aea1a3825d9798b96502",
+    "tools.py": "1c1a66cf359f31aabc8aac742f0380bf2ce677faa89562857512371beb17674f"
+  }
+}

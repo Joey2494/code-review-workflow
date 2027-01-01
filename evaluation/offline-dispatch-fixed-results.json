@@ -1,0 +1,53 @@
+{
+  "live": false,
+  "functional": true,
+  "meaning": "选择functional后会实际执行受限函数并核对固定断言；结果仅覆盖所列输入，不能推算任意需求正确率",
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "case": "repair",
+      "repeat": 1,
+      "kind": "offline_fixture",
+      "model": null,
+      "ok": true,
+      "status": "passed",
+      "iterations": 1,
+      "functional_status": "passed",
+      "assertions": 3,
+      "error": "",
+      "run_id": "081ab3de74fa4fe682e7ec45b5bf2d9d",
+      "evidence_included": false
+    },
+    {
+      "case": "clean",
+      "repeat": 1,
+      "kind": "offline_fixture",
+      "model": null,
+      "ok": true,
+      "status": "passed",
+      "iterations": 0,
+      "functional_status": "passed",
+      "assertions": 3,
+      "error": "",
+      "run_id": "8c0166fa71f947299ef157df223aa53f",
+      "evidence_included": false
+    },
+    {
+      "case": "stubborn",
+      "repeat": 1,
+      "kind": "offline_fixture",
+      "model": null,
+      "ok": true,
+      "status": "needs_attention",
+      "iterations": 2,
+      "functional_status": "failed",
+      "assertions": 3,
+      "report": "reports/evaluation/a3c6ba80f9b643ef95d3c6697854cae1",
+      "error": "",
+      "run_id": "a3c6ba80f9b643ef95d3c6697854cae1",
+      "evidence_included": true
+    }
+  ],
+  "evidence_manifest": "representative-runs.json"
+}

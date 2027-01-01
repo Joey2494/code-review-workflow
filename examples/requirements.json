@@ -1,0 +1,34 @@
+[
+  {
+    "id": "append",
+    "requirement": "实现 add_item(item, items=None)，将元素加入列表并返回。省略列表时每次调用使用独立的新列表。"
+  },
+  {
+    "id": "average",
+    "requirement": "实现 average(numbers) 计算数值列表平均值，空列表返回 None。只用 Python 标准库，不提供交互输入。"
+  },
+  {
+    "id": "deduplicate",
+    "requirement": "实现 unique(values)，保留可哈希元素第一次出现的顺序，返回去重列表。空列表返回空列表。只用 Python 标准库。"
+  },
+  {
+    "id": "clamp",
+    "requirement": "实现顶层函数 clamp(value, lower, upper)，将数值截断到闭区间[lower, upper]，保证lower<=upper。返回数值，只用Python内置函数。"
+  },
+  {
+    "id": "word_count",
+    "requirement": "实现顶层函数 word_count(text)，按空白字符拆词，返回每个词的出现次数字典。区分大小写，空文本返回空字典。只用Python内置函数。"
+  },
+  {
+    "id": "flatten",
+    "requirement": "实现顶层函数 flatten(rows)，将二维列表按行顺序展开一层，返回新的一维列表。空行跳过，空输入返回空列表。只用Python内置函数。"
+  },
+  {
+    "id": "transpose",
+    "requirement": "实现顶层函数 transpose(matrix)，转置矩形二维列表，返回列表的列表。输入保证矩形，空矩阵或零列矩阵返回空列表。只用Python内置函数，不使用类和装饰器。"
+  },
+  {
+    "id": "binary_search",
+    "requirement": "实现顶层函数 binary_search(values, target)，对升序无重复整数列表二分查找，存在返回索引，不存在或空列表返回-1。只用Python内置函数，不使用类和装饰器。"
+  }
+]

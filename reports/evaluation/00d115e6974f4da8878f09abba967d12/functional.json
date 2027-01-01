@@ -1,0 +1,62 @@
+{
+  "suite": "binary_search",
+  "status": "passed",
+  "cases": [
+    {
+      "case": 1,
+      "arguments": [
+        [],
+        1
+      ],
+      "expected": -1,
+      "actual": -1,
+      "actual_type": "int",
+      "ok": true
+    },
+    {
+      "case": 2,
+      "arguments": [
+        [
+          1,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": 1,
+      "actual": 1,
+      "actual_type": "int",
+      "ok": true
+    },
+    {
+      "case": 3,
+      "arguments": [
+        [
+          1,
+          3,
+          5
+        ],
+        4
+      ],
+      "expected": -1,
+      "actual": -1,
+      "actual_type": "int",
+      "ok": true
+    },
+    {
+      "case": 4,
+      "arguments": [
+        [
+          1
+        ],
+        1
+      ],
+      "expected": 0,
+      "actual": 0,
+      "actual_type": "int",
+      "ok": true
+    }
+  ],
+  "error": "",
+  "executed": true
+}

@@ -1,0 +1,55 @@
+{
+  "suite": "append",
+  "status": "passed",
+  "cases": [
+    {
+      "case": 1,
+      "arguments": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "actual_type": "list",
+      "ok": true
+    },
+    {
+      "case": 2,
+      "arguments": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "actual": [
+        2
+      ],
+      "actual_type": "list",
+      "ok": true
+    },
+    {
+      "case": 3,
+      "arguments": [
+        4,
+        [
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        4
+      ],
+      "actual": [
+        3,
+        4
+      ],
+      "actual_type": "list",
+      "ok": true
+    }
+  ],
+  "error": "",
+  "executed": true
+}

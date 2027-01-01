@@ -1,164 +1,159 @@
-import dashscope
-from dashscope import Generation
-from config import DASHSCOPE_API_KEY, MODEL_NAME, TEMPERATURE
-from prompts import (
-    CODING_SYSTEM_PROMPT, REVIEW_SYSTEM_PROMPT, FIX_SYSTEM_PROMPT,
-    CODING_PROMPT, REVIEW_PROMPT, FIX_PROMPT, CHAT_PROMPT
-)
-from tools import read_file, execute_code, count_lines, detect_language
+"""Three agents with structured messages and isolated invocation contexts."""
+import json
+from copy import deepcopy
+from dataclasses import asdict
+from pathlib import Path
+from review_core.agent import CodeReviewAgent
+from review_core.llm import LLMError
+from review_core.reporting import ReviewReport
+from prompts import CODING_SYSTEM_PROMPT, FIX_SYSTEM_PROMPT
+from review_core.source_text import normalize_newlines
+from tools import analyze_python, detect_language, read_file, validate_code
+from static_context import analyze_exception_context
 
+class StructuredCodeAgent:
+    system_prompt = ''
 
-class BaseAgent:
-    def __init__(self, system_prompt, agent_name="Agent"):
-        dashscope.api_key = DASHSCOPE_API_KEY
+    def __init__(self, client, settings):
+        self.client, self.settings = (client, settings)
 
-        self.agent_name = agent_name
+    def request(self, payload, finding_ids=None):
+        messages = [{'role': 'system', 'content': self.system_prompt}, {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]
+        for attempt in range(2):
+            response = self.client.complete(messages)
+            try:
+                if not isinstance(response, dict) or response.get('role') != 'assistant' or response.get('tool_calls'):
+                    raise ValueError('响应协议无效')
+                parsed = json.loads(response.get('content'))
+                if not isinstance(parsed, dict):
+                    raise ValueError('必须返回JSON对象')
+                validate_code(parsed.get('code'), self.settings)
+                explanation = parsed.get('explanation')
+                if not isinstance(explanation, str) or not explanation.strip() or len(explanation) > 4000:
+                    raise ValueError('缺少有效代码说明')
+                if finding_ids is not None:
+                    changes = parsed.get('changes')
+                    if not isinstance(changes, list) or len(changes) != len(finding_ids):
+                        raise ValueError('修改说明数量与问题数量不符')
+                    ids = []
+                    for change in changes:
+                        if not isinstance(change, dict) or not isinstance(change.get('description'), str) or (not change['description'].strip()):
+                            raise ValueError('修改说明无效')
+                        ids.append(change.get('finding_id'))
+                    if sorted(ids, key=str) != sorted(finding_ids):
+                        raise ValueError('问题编号重复或缺失')
+                return parsed
+            except (ValueError, TypeError, RecursionError, UnicodeError) as error:
+                if attempt:
+                    raise LLMError('两次编码结果未通过格式或源码校验') from None
+                messages.append({'role': 'user', 'content': '上次结果无效，请返回完整JSON。校验信息：' + str(error)[:300]})
+        raise LLMError('编码结果无效')
 
-        self.conversation_history = []
+class CodingAgent(StructuredCodeAgent):
+    system_prompt = CODING_SYSTEM_PROMPT
 
-        self.conversation_history.append({
-            "role": "system",
-            "content": system_prompt
-        })
+    def generate_code(self, requirement):
+        return self.request({'task': 'generate', 'requirement': requirement})
 
-        print(f"[{self.agent_name}] 已初始化")
+class FixAgent(StructuredCodeAgent):
+    system_prompt = FIX_SYSTEM_PROMPT
 
-    def call_llm(self, messages: list) -> str:
-        try:
-            response = Generation.call(
-                model=MODEL_NAME,
-                messages=messages,
-                temperature=TEMPERATURE,
-                result_format='message'
-            )
+    def fix_code(self, requirement, code, report):
+        findings = [dict(f, finding_id=f'F{i}') for i, f in enumerate(report['findings'], 1)]
+        return self.request({'task': 'fix', 'requirement': requirement, 'code': code, 'findings': findings}, [f['finding_id'] for f in findings])
 
-            if response.status_code == 200:
-                return response.output.choices[0].message.content
-            else:
-                return f"LLM调用失败：{response.code} - {response.message}"
+class ReviewAgent:
 
-        except Exception as e:
-            return f"LLM调用异常：{str(e)}"
-
-    def chat(self, user_message: str) -> str:
-
-        self.conversation_history.append({
-            "role": "user",
-            "content": user_message
-        })
-
-
-        response = self.call_llm(self.conversation_history)
-
-
-        self.conversation_history.append({
-            "role": "assistant",
-            "content": response
-        })
-
-        return response
+    def __init__(self, client, settings):
+        self.core = CodeReviewAgent(client=client, settings=settings)
+        self.last_source = ''
 
     def reset(self):
+        self.core.reset()
+        self.last_source = ''
 
-        system_msg = self.conversation_history[0]
-        self.conversation_history = [system_msg]
-        print(f"[{self.agent_name}] 对话历史已重置")
+    def review_code(self, requirement, code):
+        return self._review(code, 'current.py', requirement)
 
-
-class CodingAgent(BaseAgent):
-
-    def __init__(self):
-        # 调用父类的初始化方法，传入编码Agent专用的系统提示词
-        super().__init__(CODING_SYSTEM_PROMPT, "编码Agent")
-
-    def generate_code(self, requirement: str) -> str:
-        print(f"\n[编码Agent] 收到需求，开始生成代码...")
-
-        message = CODING_PROMPT.format(requirement=requirement)
-
-        result = self.chat(message)
-
-        print(f"[编码Agent] 代码生成完成")
+    def _review(self, code, filename, requirement=''):
+        # Publish report and chat history together, after every workflow check.
+        # Keep the original client so its connection and request budgets are shared.
+        candidate = CodeReviewAgent(client=self.core.client, settings=self.core.settings,
+                                    on_event=self.core.on_event)
+        try:
+            candidate.review_code(code, filename, requirement=requirement,
+                                  require_ast=detect_language(filename) == 'python')
+            report = candidate.last_report
+            if any(not event['success'] for event in report.trace):
+                raise LLMError('审查工具失败，本轮未作为成功结果发布')
+            if detect_language(filename) == 'python':
+                normalized = normalize_newlines(code.removeprefix('\ufeff'))
+                checked = analyze_python(normalized)
+                if not checked.success:
+                    raise LLMError('本地AST检查失败，本轮审查未完成')
+                if not any(event['tool'] == 'analyze_python' and event['success']
+                           for event in report.trace):
+                    raise LLMError('缺少成功的Python AST工具记录，本轮审查未完成')
+                # These patterns warrant explicit reconciliation. Other AST rules
+                # remain heuristics and do not automatically become model defects.
+                context = analyze_exception_context(normalized)
+                handled = context['handled']
+                conflicts = [finding for finding in checked.data['findings']
+                             if finding['rule_id'] in {'PY001', 'PY103'}
+                             and not (finding['rule_id'] == 'PY103'
+                                      and finding['line_start'] in handled)
+                             and not any(self._covers(item, finding)
+                                         for item in report.findings)]
+                if conflicts:
+                    locations = ', '.join(f"{item['rule_id']}@L{item['line_start']}"
+                                          for item in conflicts)
+                    raise LLMError(f'本地静态发现与模型报告不一致（{locations}），本轮审查需核对')
+                report.verification['workflow_static_check'] = {
+                    'status': 'completed', **deepcopy(checked.data),
+                    'conflict_rules': ['PY001', 'PY103'],
+                    'handled_zero_divisions': [
+                        {'line': line, 'handler_lines': handlers}
+                        for line, handlers in sorted(handled.items())],
+                    'context_limitations': context['limitations'],
+                    'note': '仅作静态检查；规则命中需结合上下文核对，不代表运行验证。',
+                }
+            result = asdict(report)
+        finally:
+            # Failed attempts still expose diagnostics, without replacing the last
+            # successful report or the source context used for follow-up questions.
+            self.core.last_trace = deepcopy(candidate.last_trace)
+            self.core.last_verification_diagnostics = deepcopy(
+                candidate.last_verification_diagnostics)
+        self.core.last_report = candidate.last_report
+        self.core.conversation_history = candidate.conversation_history
+        self.last_source = normalize_newlines(code.removeprefix('\ufeff'))
         return result
 
+    @staticmethod
+    def _covers(item, finding):
+        return (item['line_start'] <= finding['line_start'] <= item['line_end']
+                and (finding['evidence'] in item['evidence']
+                     or item['evidence'] in finding['evidence']))
 
-class ReviewAgent(BaseAgent):
+    def review_file(self, path):
+        self.core.last_trace = []
+        self.core.last_verification_diagnostics = []
+        loaded = read_file(path, self.core.settings.max_source_bytes)
+        if not loaded.success:
+            raise LLMError(loaded.error)
+        self._review(loaded.data, Path(path).name)
+        return self.core.last_report.to_markdown()
 
-    def __init__(self):
-        super().__init__(REVIEW_SYSTEM_PROMPT, "审查Agent")
+    def chat(self, question):
+        return self.core.chat(question)
 
-        self.tools = {
-            "read_file": read_file,
-            "execute_code": execute_code,
-            "count_lines": count_lines,
-            "detect_language": detect_language
-        }
-
-    def use_tool(self, tool_name: str, **kwargs):
-        if tool_name in self.tools:
-            print(f"  [审查Agent] 调用工具：{tool_name}")
-            result = self.tools[tool_name](**kwargs)
-            return result
-        else:
-            return f"未找到工具：{tool_name}"
-
-    def extract_code(self, text: str) -> str:
-
-        if "```python" in text:
-            parts = text.split("```python")
-            if len(parts) > 1:
-                code_part = parts[1].split("```")[0]
-                return code_part.strip()
-
-        if "```" in text:
-            parts = text.split("```")
-            if len(parts) > 1:
-                return parts[1].strip()
-
-        return text
-
-    def review_code(self, code_text: str) -> str:
-        print(f"\n[审查Agent] 收到代码，开始审查...")
-
-        pure_code = self.extract_code(code_text)
-
-        stats = self.use_tool("count_lines", code=pure_code)
-        print(f"  [审查Agent] 代码统计：{stats}")
-
-        exec_result = self.use_tool("execute_code", code=pure_code, language="python")
-        print(f"  [审查Agent] 执行结果：{exec_result[:80]}...")
-
-        message = REVIEW_PROMPT.format(code=code_text)
-        message += f"\n\n--- 工具分析结果 ---\n"
-        message += f"代码统计：{stats}\n"
-        message += f"执行结果：{exec_result}\n"
-
-        result = self.chat(message)
-
-        print(f"[审查Agent] 审查完成")
-        return result
-
-    def review_file(self, file_path: str) -> str:
-
-        print(f"\n[审查Agent] 读取文件：{file_path}")
-        code = self.use_tool("read_file", file_path=file_path)
-
-        if code.startswith("错误"):
-            return code
-
-        return self.review_code(code)
-
-
-class FixAgent(BaseAgent):
-
-    def __init__(self):
-
-        super().__init__(FIX_SYSTEM_PROMPT, "修复Agent")
-
-    def fix_code(self, workflow_input: str) -> str:
-        print(f"\n[修复Agent] 收到审查报告，开始修复代码...")
-
-        result = self.chat(workflow_input)
-
-        print(f"[修复Agent] 代码修复完成")
-        return result
+    def publish_validation(self, report):
+        """Keep follow-up context aligned with the workflow's executed checks."""
+        candidate = ReviewReport(**deepcopy(report))
+        history = deepcopy(self.core.conversation_history)
+        prefix, separator, raw = history[1]['content'].partition('\n')
+        context = json.loads(raw)
+        context['report'] = deepcopy(report)
+        history[1]['content'] = prefix + separator + json.dumps(context, ensure_ascii=False)
+        self.core.last_report = candidate
+        self.core.conversation_history = history

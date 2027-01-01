@@ -1,0 +1,19 @@
+{
+  "online_runs": 16,
+  "online_passed": 16,
+  "final_code_assertions": 58,
+  "repair_final_assertions": 3,
+  "scope": "固定8类需求及所列断言，受限CPython函数执行，不能外推准确率",
+  "evidence": [
+    "online-functional-final-results.json",
+    "online-functional-repair-final-results.json",
+    "offline-dispatch-fixed-results.json"
+  ],
+  "patched_runtime_replay": {
+    "runs": 17,
+    "passed": 17,
+    "assertions": 61,
+    "new_model_requests": 0,
+    "evidence": "builtin-dispatch-replay-results.json"
+  }
+}

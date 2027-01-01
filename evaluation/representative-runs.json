@@ -1,0 +1,35 @@
+{
+  "scope": "统计结果保留全部运行，完整原始运行证据只精选以下3个案例",
+  "cases": [
+    {
+      "name": "无缺陷直接通过",
+      "report": "reports/evaluation/00d115e6974f4da8878f09abba967d12",
+      "kind": "online",
+      "suite": "binary_search",
+      "expected_status": "passed",
+      "reason": "展示真实生成、审查及边界功能断言通过，跳过修复分支",
+      "run_id": "00d115e6974f4da8878f09abba967d12",
+      "repair_iterations": 0
+    },
+    {
+      "name": "发现问题并修复后通过",
+      "report": "reports/evaluation/bca92ddee18941af8e3d96b8de1881f1",
+      "kind": "seeded_online_repair",
+      "suite": "append",
+      "expected_status": "passed",
+      "reason": "固定缺陷输入，真实模型审查、修复、复审及实际功能断言形成闭环",
+      "run_id": "bca92ddee18941af8e3d96b8de1881f1",
+      "repair_iterations": 1
+    },
+    {
+      "name": "达到修复上限仍有问题",
+      "report": "reports/evaluation/a3c6ba80f9b643ef95d3c6697854cae1",
+      "kind": "offline_fixture",
+      "suite": "append",
+      "expected_status": "needs_attention",
+      "reason": "固定离线样例，展示两轮后停止、保留问题和失败断言",
+      "run_id": "a3c6ba80f9b643ef95d3c6697854cae1",
+      "repair_iterations": 2
+    }
+  ]
+}

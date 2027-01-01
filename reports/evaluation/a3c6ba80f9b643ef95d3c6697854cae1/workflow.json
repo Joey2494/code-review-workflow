@@ -1,0 +1,774 @@
+{
+  "requirement": "实现 add_item(item, items=None)，将元素加入列表并返回。省略列表时每次调用使用独立的新列表。",
+  "max_iterations": 2,
+  "run_id": "a3c6ba80f9b643ef95d3c6697854cae1",
+  "created_at": "2026-12-31T14:16:45.379282+00:00",
+  "mode": "离线固定样例（未调用真实模型）",
+  "original_code": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+  "current_code": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+  "generation_explanation": "固定列表追加示例，仅用于演示工作流。",
+  "review_report": {
+    "filename": "current.py",
+    "language": "python",
+    "mode": "离线固定样例（未调用真实模型）",
+    "summary": "离线静态检查发现 1 个待核对的问题。 功能验收状态：failed。",
+    "findings": [
+      {
+        "severity": "medium",
+        "line_start": 1,
+        "line_end": 1,
+        "title": "可变对象作为默认参数",
+        "evidence": "def add_item(item, items=[]):",
+        "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+        "suggestion": "用 None 作默认值，在函数内部创建新对象。"
+      },
+      {
+        "severity": "high",
+        "line_start": 1,
+        "line_end": 1,
+        "origin": "functional_acceptance",
+        "title": "功能验收失败：add_item",
+        "evidence": "def add_item(item, items=[]):",
+        "explanation": "[{\"case\": 2, \"arguments\": [2], \"expected\": [2], \"actual\": [1, 2], \"actual_type\": \"list\", \"ok\": false}]",
+        "suggestion": "按原需求修复约定函数，并使上述输入、输出断言通过。"
+      }
+    ],
+    "limitations": [
+      "离线固定策略仅展示工具调用协议和静态规则，不代表真实模型能力。",
+      "没有执行代码；没有命中规则也不能证明程序正确或安全。",
+      "源码证据与行号已校验；这不代表语义结论已被运行验证。"
+    ],
+    "trace": [
+      {
+        "round": 0,
+        "tool": "analyze_python",
+        "source": "workflow",
+        "success": true,
+        "error": "",
+        "arguments": {}
+      },
+      {
+        "round": 1,
+        "tool": "code_stats",
+        "success": true,
+        "error": "",
+        "arguments": {}
+      }
+    ],
+    "created_at": "2026-12-31T14:16:45.617812+00:00",
+    "verification": {
+      "status": "未启用模型复核",
+      "workflow_static_check": {
+        "status": "completed",
+        "syntax_valid": true,
+        "findings": [
+          {
+            "rule_id": "PY203",
+            "severity": "medium",
+            "line_start": 1,
+            "line_end": 1,
+            "title": "可变对象作为默认参数",
+            "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+            "suggestion": "用 None 作默认值，在函数内部创建新对象。",
+            "evidence": "def add_item(item, items=[]):",
+            "basis": "静态规则命中，未执行代码；需结合上下文判断影响。"
+          }
+        ],
+        "compiler_warnings": [],
+        "truncated": false,
+        "conflict_rules": [
+          "PY001",
+          "PY103"
+        ],
+        "handled_zero_divisions": [],
+        "context_limitations": [],
+        "note": "仅作静态检查；规则命中需结合上下文核对，不代表运行验证。"
+      },
+      "functional_acceptance": {
+        "suite": "append",
+        "status": "failed",
+        "cases": [
+          {
+            "case": 1,
+            "arguments": [
+              1
+            ],
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "actual_type": "list",
+            "ok": true
+          },
+          {
+            "case": 2,
+            "arguments": [
+              2
+            ],
+            "expected": [
+              2
+            ],
+            "actual": [
+              1,
+              2
+            ],
+            "actual_type": "list",
+            "ok": false
+          },
+          {
+            "case": 3,
+            "arguments": [
+              4,
+              [
+                3
+              ]
+            ],
+            "expected": [
+              3,
+              4
+            ],
+            "actual": [
+              3,
+              4
+            ],
+            "actual_type": "list",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "executed": true
+      }
+    },
+    "suggestions": []
+  },
+  "review_history": [
+    {
+      "iteration": 0,
+      "code": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+      "report": {
+        "filename": "current.py",
+        "language": "python",
+        "mode": "离线固定样例（未调用真实模型）",
+        "summary": "离线静态检查发现 1 个待核对的问题。 功能验收状态：failed。",
+        "findings": [
+          {
+            "severity": "medium",
+            "line_start": 1,
+            "line_end": 1,
+            "title": "可变对象作为默认参数",
+            "evidence": "def add_item(item, items=[]):",
+            "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+            "suggestion": "用 None 作默认值，在函数内部创建新对象。"
+          },
+          {
+            "severity": "high",
+            "line_start": 1,
+            "line_end": 1,
+            "origin": "functional_acceptance",
+            "title": "功能验收失败：add_item",
+            "evidence": "def add_item(item, items=[]):",
+            "explanation": "[{\"case\": 2, \"arguments\": [2], \"expected\": [2], \"actual\": [1, 2], \"actual_type\": \"list\", \"ok\": false}]",
+            "suggestion": "按原需求修复约定函数，并使上述输入、输出断言通过。"
+          }
+        ],
+        "limitations": [
+          "离线固定策略仅展示工具调用协议和静态规则，不代表真实模型能力。",
+          "没有执行代码；没有命中规则也不能证明程序正确或安全。",
+          "源码证据与行号已校验；这不代表语义结论已被运行验证。"
+        ],
+        "trace": [
+          {
+            "round": 0,
+            "tool": "analyze_python",
+            "source": "workflow",
+            "success": true,
+            "error": "",
+            "arguments": {}
+          },
+          {
+            "round": 1,
+            "tool": "code_stats",
+            "success": true,
+            "error": "",
+            "arguments": {}
+          }
+        ],
+        "created_at": "2026-12-31T14:16:45.379925+00:00",
+        "verification": {
+          "status": "未启用模型复核",
+          "workflow_static_check": {
+            "status": "completed",
+            "syntax_valid": true,
+            "findings": [
+              {
+                "rule_id": "PY203",
+                "severity": "medium",
+                "line_start": 1,
+                "line_end": 1,
+                "title": "可变对象作为默认参数",
+                "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+                "suggestion": "用 None 作默认值，在函数内部创建新对象。",
+                "evidence": "def add_item(item, items=[]):",
+                "basis": "静态规则命中，未执行代码；需结合上下文判断影响。"
+              }
+            ],
+            "compiler_warnings": [],
+            "truncated": false,
+            "conflict_rules": [
+              "PY001",
+              "PY103"
+            ],
+            "handled_zero_divisions": [],
+            "context_limitations": [],
+            "note": "仅作静态检查；规则命中需结合上下文核对，不代表运行验证。"
+          },
+          "functional_acceptance": {
+            "suite": "append",
+            "status": "failed",
+            "cases": [
+              {
+                "case": 1,
+                "arguments": [
+                  1
+                ],
+                "expected": [
+                  1
+                ],
+                "actual": [
+                  1
+                ],
+                "actual_type": "list",
+                "ok": true
+              },
+              {
+                "case": 2,
+                "arguments": [
+                  2
+                ],
+                "expected": [
+                  2
+                ],
+                "actual": [
+                  1,
+                  2
+                ],
+                "actual_type": "list",
+                "ok": false
+              },
+              {
+                "case": 3,
+                "arguments": [
+                  4,
+                  [
+                    3
+                  ]
+                ],
+                "expected": [
+                  3,
+                  4
+                ],
+                "actual": [
+                  3,
+                  4
+                ],
+                "actual_type": "list",
+                "ok": true
+              }
+            ],
+            "error": "",
+            "executed": true
+          }
+        },
+        "suggestions": []
+      }
+    },
+    {
+      "iteration": 1,
+      "code": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+      "report": {
+        "filename": "current.py",
+        "language": "python",
+        "mode": "离线固定样例（未调用真实模型）",
+        "summary": "离线静态检查发现 1 个待核对的问题。 功能验收状态：failed。",
+        "findings": [
+          {
+            "severity": "medium",
+            "line_start": 1,
+            "line_end": 1,
+            "title": "可变对象作为默认参数",
+            "evidence": "def add_item(item, items=[]):",
+            "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+            "suggestion": "用 None 作默认值，在函数内部创建新对象。"
+          },
+          {
+            "severity": "high",
+            "line_start": 1,
+            "line_end": 1,
+            "origin": "functional_acceptance",
+            "title": "功能验收失败：add_item",
+            "evidence": "def add_item(item, items=[]):",
+            "explanation": "[{\"case\": 2, \"arguments\": [2], \"expected\": [2], \"actual\": [1, 2], \"actual_type\": \"list\", \"ok\": false}]",
+            "suggestion": "按原需求修复约定函数，并使上述输入、输出断言通过。"
+          }
+        ],
+        "limitations": [
+          "离线固定策略仅展示工具调用协议和静态规则，不代表真实模型能力。",
+          "没有执行代码；没有命中规则也不能证明程序正确或安全。",
+          "源码证据与行号已校验；这不代表语义结论已被运行验证。"
+        ],
+        "trace": [
+          {
+            "round": 0,
+            "tool": "analyze_python",
+            "source": "workflow",
+            "success": true,
+            "error": "",
+            "arguments": {}
+          },
+          {
+            "round": 1,
+            "tool": "code_stats",
+            "success": true,
+            "error": "",
+            "arguments": {}
+          }
+        ],
+        "created_at": "2026-12-31T14:16:45.500625+00:00",
+        "verification": {
+          "status": "未启用模型复核",
+          "workflow_static_check": {
+            "status": "completed",
+            "syntax_valid": true,
+            "findings": [
+              {
+                "rule_id": "PY203",
+                "severity": "medium",
+                "line_start": 1,
+                "line_end": 1,
+                "title": "可变对象作为默认参数",
+                "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+                "suggestion": "用 None 作默认值，在函数内部创建新对象。",
+                "evidence": "def add_item(item, items=[]):",
+                "basis": "静态规则命中，未执行代码；需结合上下文判断影响。"
+              }
+            ],
+            "compiler_warnings": [],
+            "truncated": false,
+            "conflict_rules": [
+              "PY001",
+              "PY103"
+            ],
+            "handled_zero_divisions": [],
+            "context_limitations": [],
+            "note": "仅作静态检查；规则命中需结合上下文核对，不代表运行验证。"
+          },
+          "functional_acceptance": {
+            "suite": "append",
+            "status": "failed",
+            "cases": [
+              {
+                "case": 1,
+                "arguments": [
+                  1
+                ],
+                "expected": [
+                  1
+                ],
+                "actual": [
+                  1
+                ],
+                "actual_type": "list",
+                "ok": true
+              },
+              {
+                "case": 2,
+                "arguments": [
+                  2
+                ],
+                "expected": [
+                  2
+                ],
+                "actual": [
+                  1,
+                  2
+                ],
+                "actual_type": "list",
+                "ok": false
+              },
+              {
+                "case": 3,
+                "arguments": [
+                  4,
+                  [
+                    3
+                  ]
+                ],
+                "expected": [
+                  3,
+                  4
+                ],
+                "actual": [
+                  3,
+                  4
+                ],
+                "actual_type": "list",
+                "ok": true
+              }
+            ],
+            "error": "",
+            "executed": true
+          }
+        },
+        "suggestions": []
+      }
+    },
+    {
+      "iteration": 2,
+      "code": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+      "report": {
+        "filename": "current.py",
+        "language": "python",
+        "mode": "离线固定样例（未调用真实模型）",
+        "summary": "离线静态检查发现 1 个待核对的问题。 功能验收状态：failed。",
+        "findings": [
+          {
+            "severity": "medium",
+            "line_start": 1,
+            "line_end": 1,
+            "title": "可变对象作为默认参数",
+            "evidence": "def add_item(item, items=[]):",
+            "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+            "suggestion": "用 None 作默认值，在函数内部创建新对象。"
+          },
+          {
+            "severity": "high",
+            "line_start": 1,
+            "line_end": 1,
+            "origin": "functional_acceptance",
+            "title": "功能验收失败：add_item",
+            "evidence": "def add_item(item, items=[]):",
+            "explanation": "[{\"case\": 2, \"arguments\": [2], \"expected\": [2], \"actual\": [1, 2], \"actual_type\": \"list\", \"ok\": false}]",
+            "suggestion": "按原需求修复约定函数，并使上述输入、输出断言通过。"
+          }
+        ],
+        "limitations": [
+          "离线固定策略仅展示工具调用协议和静态规则，不代表真实模型能力。",
+          "没有执行代码；没有命中规则也不能证明程序正确或安全。",
+          "源码证据与行号已校验；这不代表语义结论已被运行验证。"
+        ],
+        "trace": [
+          {
+            "round": 0,
+            "tool": "analyze_python",
+            "source": "workflow",
+            "success": true,
+            "error": "",
+            "arguments": {}
+          },
+          {
+            "round": 1,
+            "tool": "code_stats",
+            "success": true,
+            "error": "",
+            "arguments": {}
+          }
+        ],
+        "created_at": "2026-12-31T14:16:45.617812+00:00",
+        "verification": {
+          "status": "未启用模型复核",
+          "workflow_static_check": {
+            "status": "completed",
+            "syntax_valid": true,
+            "findings": [
+              {
+                "rule_id": "PY203",
+                "severity": "medium",
+                "line_start": 1,
+                "line_end": 1,
+                "title": "可变对象作为默认参数",
+                "explanation": "默认对象会被多次调用共享，修改后可能影响后续调用。",
+                "suggestion": "用 None 作默认值，在函数内部创建新对象。",
+                "evidence": "def add_item(item, items=[]):",
+                "basis": "静态规则命中，未执行代码；需结合上下文判断影响。"
+              }
+            ],
+            "compiler_warnings": [],
+            "truncated": false,
+            "conflict_rules": [
+              "PY001",
+              "PY103"
+            ],
+            "handled_zero_divisions": [],
+            "context_limitations": [],
+            "note": "仅作静态检查；规则命中需结合上下文核对，不代表运行验证。"
+          },
+          "functional_acceptance": {
+            "suite": "append",
+            "status": "failed",
+            "cases": [
+              {
+                "case": 1,
+                "arguments": [
+                  1
+                ],
+                "expected": [
+                  1
+                ],
+                "actual": [
+                  1
+                ],
+                "actual_type": "list",
+                "ok": true
+              },
+              {
+                "case": 2,
+                "arguments": [
+                  2
+                ],
+                "expected": [
+                  2
+                ],
+                "actual": [
+                  1,
+                  2
+                ],
+                "actual_type": "list",
+                "ok": false
+              },
+              {
+                "case": 3,
+                "arguments": [
+                  4,
+                  [
+                    3
+                  ]
+                ],
+                "expected": [
+                  3,
+                  4
+                ],
+                "actual": [
+                  3,
+                  4
+                ],
+                "actual_type": "list",
+                "ok": true
+              }
+            ],
+            "error": "",
+            "executed": true
+          }
+        },
+        "suggestions": []
+      }
+    }
+  ],
+  "fix_history": [
+    {
+      "iteration": 1,
+      "before": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+      "after": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+      "changes": [
+        {
+          "finding_id": "F1",
+          "description": "模拟未修复成功，代码保持原样。"
+        },
+        {
+          "finding_id": "F2",
+          "description": "模拟未修复成功，代码保持原样。"
+        }
+      ],
+      "explanation": "固定模拟修复；是否仍有静态问题由后续复审判断。"
+    },
+    {
+      "iteration": 2,
+      "before": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+      "after": "def add_item(item, items=[]):\n    \"\"\"Append an item and return a list.\"\"\"\n    items.append(item)\n    return items\n",
+      "changes": [
+        {
+          "finding_id": "F1",
+          "description": "模拟未修复成功，代码保持原样。"
+        },
+        {
+          "finding_id": "F2",
+          "description": "模拟未修复成功，代码保持原样。"
+        }
+      ],
+      "explanation": "固定模拟修复；是否仍有静态问题由后续复审判断。"
+    }
+  ],
+  "iteration": 2,
+  "status": "needs_attention",
+  "error": "",
+  "execution_log": [
+    {
+      "step": 1,
+      "node": "generate",
+      "agent": "编码Agent",
+      "iteration": 0,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.0002,
+      "finding_count": 0,
+      "code_lines": 4
+    },
+    {
+      "step": 2,
+      "node": "review",
+      "agent": "审查Agent",
+      "iteration": 0,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.0008,
+      "finding_count": 1,
+      "code_lines": 4
+    },
+    {
+      "step": 3,
+      "node": "validate",
+      "agent": "功能验收",
+      "iteration": 0,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.1193,
+      "finding_count": 2,
+      "code_lines": 4
+    },
+    {
+      "step": 4,
+      "node": "fix",
+      "agent": "修复Agent",
+      "iteration": 0,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.0004,
+      "finding_count": 0,
+      "code_lines": 4
+    },
+    {
+      "step": 5,
+      "node": "review",
+      "agent": "审查Agent",
+      "iteration": 1,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.0009,
+      "finding_count": 1,
+      "code_lines": 4
+    },
+    {
+      "step": 6,
+      "node": "validate",
+      "agent": "功能验收",
+      "iteration": 1,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.1155,
+      "finding_count": 2,
+      "code_lines": 4
+    },
+    {
+      "step": 7,
+      "node": "fix",
+      "agent": "修复Agent",
+      "iteration": 1,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.0005,
+      "finding_count": 0,
+      "code_lines": 4
+    },
+    {
+      "step": 8,
+      "node": "review",
+      "agent": "审查Agent",
+      "iteration": 2,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.001,
+      "finding_count": 1,
+      "code_lines": 4
+    },
+    {
+      "step": 9,
+      "node": "validate",
+      "agent": "功能验收",
+      "iteration": 2,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.1162,
+      "finding_count": 2,
+      "code_lines": 4
+    },
+    {
+      "step": 10,
+      "node": "finish",
+      "agent": "结果汇总",
+      "iteration": 2,
+      "status": "success",
+      "error": "",
+      "duration_seconds": 0.0005,
+      "finding_count": 2,
+      "code_lines": 4
+    }
+  ],
+  "functional_report": {
+    "suite": "append",
+    "status": "failed",
+    "cases": [
+      {
+        "case": 1,
+        "arguments": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "actual": [
+          1
+        ],
+        "actual_type": "list",
+        "ok": true
+      },
+      {
+        "case": 2,
+        "arguments": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "actual": [
+          1,
+          2
+        ],
+        "actual_type": "list",
+        "ok": false
+      },
+      {
+        "case": 3,
+        "arguments": [
+          4,
+          [
+            3
+          ]
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "actual": [
+          3,
+          4
+        ],
+        "actual_type": "list",
+        "ok": true
+      }
+    ],
+    "error": "",
+    "executed": true
+  },
+  "extensions": {}
+}
